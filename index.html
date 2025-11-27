@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tree Plantation Drive Portal</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap');
+
+  :root{
+    --bg:#041607;
+    --neon:#21ff63;
+    --glass: rgba(255,255,255,0.03);
+    --panel: rgba(0,40,0,0.45);
+    --accent-text: #c9ffd7;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eafbee;background:linear-gradient(180deg,#001205 0%, #03260a 60%);}
+
+  /* layout */
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+  .card{
+    width:980px; max-width:98vw; border-radius:18px; padding:28px; position:relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    border: 1px solid rgba(33,255,99,0.08);
+    overflow:hidden;
+  }
+
+  /* neon header */
+  .header{
+    display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg, rgba(33,255,99,0.12), rgba(0,255,120,0.05));
+    display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--neon);box-shadow:0 0 18px rgba(33,255,99,0.06);
+    border:1px solid rgba(33,255,99,0.18)
+  }
+  .title{font-size:20px;font-weight:800;color:var(--neon);text-shadow:0 0 18px rgba(33,255,99,0.08)}
+  .subtitle{font-size:13px;color:var(--accent-text);opacity:0.9}
+
+  /* layout columns */
+  .grid{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:center}
+  @media (max-width:920px){ .grid{grid-template-columns:1fr; } .left, .right{order:unset} }
+
+  /* Earth container (left) */
+  .left{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .earth-wrap{width:360px;height:360px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;
+    background: radial-gradient(circle at 30% 20%, #0a4828 0%, #042a15 35%, #00140a 100%);
+    box-shadow: 0 0 60px rgba(0,255,110,0.06), inset 0 -20px 40px rgba(0,0,0,0.35); border:1px solid rgba(33,255,99,0.08);
+    transform-style:preserve-3d;
+  }
+
+  /* the "globe" - using layered pseudo-elements to simulate rotation */
+  .globe{
+    position:relative;width:300px;height:300px;border-radius:50%;overflow:hidden;
+    transform: translateZ(0);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 35px rgba(33,255,99,0.05);
+    border:1px solid rgba(255,255,255,0.02);
+    animation: globeRotate 26s linear infinite;
+    background-image: url('https://i.imgur.com/5KXyY0l.jpeg'); /* earth texture */
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.2) contrast(1.02);
+  }
+
+  /* subtle atmosphere glow */
+  .globe::after{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    background: radial-gradient(circle at 40% 30%, rgba(0,255,120,0.14), rgba(33,255,99,0.06) 18%, transparent 40%);
+    mix-blend-mode: screen;
+    filter: blur(12px);
+    animation: atmosphere 12s linear infinite;
+    pointer-events:none;
+  }
+
+  @keyframes globeRotate {
+    0%{ transform: rotateY(0deg) rotateZ(0deg); background-position: 0 0; }
+    100%{ transform: rotateY(360deg) rotateZ(0deg); background-position: 100% 0; }
+  }
+  @keyframes atmosphere { 0%{opacity:.9}50%{opacity:.7}100%{opacity:.9} }
+
+  /* floating neon particles */
+  .particles{position:absolute; inset:0;pointer-events:none}
+  .particle{position:absolute;width:8px;height:8px;border-radius:50%;background: radial-gradient(circle,#bfffcc, var(--neon));opacity:.12; box-shadow:0 0 12px rgba(33,255,99,0.25); animation: floaty linear infinite;}
+  .particle.p1{left:8%;top:18%;animation-duration:6s}
+  .particle.p2{left:22%;top:82%;animation-duration:9s}
+  .particle.p3{left:68%;top:26%;animation-duration:7.6s}
+  .particle.p4{left:84%;top:70%;animation-duration:10s}
+  .particle.p5{left:50%;top:6%;animation-duration:11s}
+  @keyframes floaty { 0%{transform:translateY(0) scale(.9)} 50%{transform:translateY(-18px) scale(1.15)} 100%{transform:translateY(0) scale(.9)} }
+
+  /* right panel - form */
+  .right{padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(0,0,0,0.16), rgba(255,255,255,0.02)); border:1px solid rgba(33,255,99,0.06)}
+  h2.form-title{margin:0;color:var(--neon);font-size:20px;font-weight:800;text-shadow:0 0 10px rgba(33,255,99,0.06)}
+  p.form-sub{margin:6px 0 18px;color:var(--accent-text);font-size:13px}
+
+  .field{display:flex;flex-direction:column;margin-bottom:12px}
+  .field label{font-size:13px;color:#cfffda;margin-bottom:6px;font-weight:600}
+  .field input,.field select{padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,0.03);color:#e9ffea;outline:none;font-size:14px;border:1px solid rgba(255,255,255,0.03)}
+  .field input::placeholder{color:rgba(230,255,230,0.35)}
+
+  .actions{display:flex;gap:12px;align-items:center;margin-top:14px}
+  .btn{
+    padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;
+    background:linear-gradient(90deg,var(--neon),#8bffb2); color:#05320a; box-shadow:0 6px 20px rgba(33,255,99,0.12);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+
+  .btn.ghost{background:transparent;color:var(--accent-text); border:1px solid rgba(255,255,255,0.04); box-shadow:none}
+
+  .note{margin-top:10px;color:#bfffc8;font-size:13px;opacity:0.9}
+
+  /* response slide overlay */
+  .overlay{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.6));backdrop-filter: blur(6px);
+    visibility:hidden;opacity:0;transition:all .28s ease;
+  }
+  .overlay.show{visibility:visible;opacity:1}
+
+  .response-card{
+    width:520px;max-width:94vw;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));
+    border:1px solid rgba(33,255,99,0.06); text-align:center; box-shadow: 0 16px 50px rgba(0,0,0,0.6);
+  }
+  .response-card h1{color:var(--neon);margin:8px 0 6px}
+  .response-card p{color:var(--accent-text);line-height:1.6}
+
+  /* small loader */
+  .loader{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,0.06);border-top-color:var(--neon);animation:spin 1s linear infinite;margin-left:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* small responsive tweaks */
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr;gap:12px}
+    .earth-wrap{width:300px;height:300px}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card">
+    <div class="header">
+      <div class="logo">🌿</div>
+      <div>
+        <div class="title">Tree Plantation Drive Portal</div>
+        <div class="subtitle">Futuristic | Sustainable | Community</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: Earth + particles + brief -->
+      <div class="left">
+        <div class="earth-wrap" aria-hidden="true">
+          <div class="globe" title="Rotating Earth"></div>
+        </div>
+
+        <div style="width:100%;display:flex;flex-direction:column;align-items:center">
+          <div style="color:var(--accent-text);text-align:center;max-width:320px">
+            <strong style="color:var(--neon);font-weight:700">Overview</strong>
+            <p style="margin:8px 0 0;font-size:13px;color:#cfffda">
+              Register for plantation campaigns — quick form, instant recording, and easy organization for NGOs and communities.
+            </p>
+          </div>
+          <div class="particles" aria-hidden="true">
+            <div class="particle p1"></div>
+            <div class="particle p2"></div>
+            <div class="particle p3"></div>
+            <div class="particle p4"></div>
+            <div class="particle p5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="right" role="region" aria-label="Registration Form">
+        <h2 class="form-title">🌱 Register for Plantation Drive</h2>
+        <p class="form-sub">Fill the quick form below. Your response will be recorded immediately.</p>
+
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" placeholder="Your full name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="example@gmail.com" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="10-digit mobile number" required>
+        </div>
+
+        <div class="field">
+          <label for="campaign">Select Campaign</label>
+          <select id="campaign" required>
+            <option value="">-- Choose campaign --</option>
+            <option value="River Clean-up">River Clean-up Plantation</option>
+            <option value="School Greening">School Campus Greening</option>
+            <option value="Urban Park">Urban Park Plantation</option>
+            <option value="Village Plantation">Village Plantation Drive</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="date">Preferred Date</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" class="btn">Register Now</button>
+          <button id="demoBtn" class="btn ghost" title="Demo: pre-fill & submit">Demo</button>
+          <div id="loading" style="display:none" aria-hidden="true"><div class="loader"></div></div>
+        </div>
+
+        <div class="note">Tip: If server is offline, your response will be saved locally and can be synced later.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESPONSE OVERLAY -->
+<div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="response-card" role="document">
+    <h1>🎉 Response Recorded</h1>
+    <p id="respText">Thank you — your registration has been saved successfully. We appreciate your support for a greener future.</p>
+    <div style="margin-top:18px;display:flex;gap:12px;justify-content:center">
+      <button class="btn" id="backBtn">Register Another</button>
+      <button class="btn ghost" id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const submitBtn = document.getElementById('submitBtn');
+  const demoBtn = document.getElementById('demoBtn');
+  const loading = document.getElementById('loading');
+  const overlay = document.getElementById('overlay');
+  const respText = document.getElementById('respText');
+  const backBtn = document.getElementById('backBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  function showLoading(show){
+    loading.style.display = show ? 'inline-block' : 'none';
+    submitBtn.disabled = show;
+    demoBtn.disabled = show;
+  }
+
+  function getFormData(){
+    return {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      campaign: document.getElementById('campaign').value,
+      date: document.getElementById('date').value
+    };
+  }
+
+  function validate(data){
+    if(!data.name) return "Please enter your name.";
+    if(!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) return "Please enter a valid email.";
+    if(!data.phone || !/^\d{7,15}$/.test(data.phone.replace(/\s+/g,''))) return "Please enter a valid phone number.";
+    if(!data.campaign) return "Please select a campaign.";
+    if(!data.date) return "Please select a date.";
+    return null;
+  }
+
+  function openOverlay(){
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden","false");
+  }
+
+  function closeOverlay(){
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden","true");
+  }
+
+  function clearForm(){
+    document.getElementById('name').value='';
+    document.getElementById('email').value='';
+    document.getElementById('phone').value='';
+    document.getElementById('campaign').selectedIndex=0;
+    document.getElementById('date').value='';
+  }
+
+  function saveOffline(data){
+    const key = "registrations_offline";
+    const arr = JSON.parse(localStorage.getItem(key) || "[]");
+    arr.push({...data, savedAt: new Date().toISOString()});
+    localStorage.setItem(key, JSON.stringify(arr));
+  }
+
+  async function submitForm(){
+    const data = getFormData();
+    const err = validate(data);
+    if(err){ alert(err); return; }
+
+    showLoading(true);
+
+    // try backend
+    try {
+      const res = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+
+      if(res.ok){
+        respText.innerHTML = "🎉 Your response has been saved successfully!";
+        openOverlay();
+        clearForm();
+      } else {
+        saveOffline(data);
+        respText.innerHTML = "⚠ Server error — saved locally.";
+        openOverlay();
+      }
+
+    } catch (err){
+      saveOffline(data);
+      respText.innerHTML = "⚠ Server offline — saved locally.";
+      openOverlay();
+      clearForm();
+    }
+
+    showLoading(false);
+  }
+
+  submitBtn.addEventListener("click", function(e){
+    e.preventDefault(); //  IMPORTANT FIX
+    submitForm();
+  });
+
+  demoBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    document.getElementById('name').value = "Demo User";
+    document.getElementById('email').value = "demo@mail.com";
+    document.getElementById('phone').value = "9876543210";
+    document.getElementById('campaign').value = "School Greening";
+    document.getElementById('date').value = new Date().toISOString().split("T")[0];
+    submitForm();
+  });
+
+  backBtn.addEventListener("click", function(){
+    closeOverlay();
+  });
+
+  closeBtn.addEventListener("click", function(){
+    closeOverlay();
+  });
+</script>
+
+</body>
+</html>

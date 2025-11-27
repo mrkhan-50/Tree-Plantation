@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #052d08;
+    overflow-x: hidden;
+    min-height: 100vh;
+    color: white;
+}
+
+/* === 3D Earth Background === */
+.earth-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -5;
+}
+
+.earth {
+    width: 450px;
+    height: 450px;
+    background: url('https://i.imgur.com/5KXyY0l.jpeg');
+    background-size: cover;
+    border-radius: 50%;
+    animation: rotateEarth 24s linear infinite;
+    filter: brightness(1.2) saturate(1.4) drop-shadow(0 0 50px #00ff66);
+}
+
+@keyframes rotateEarth {
+    0% { background-position: 0 0; }
+    100% { background-position: -900px 0; }
+}
+
+/* Floating leaves */
+.leaf {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.5;
+    animation: float 6s infinite ease-in-out;
+}
+
+.leaf1 { top: 10%; left: 5%; }
+.leaf2 { top: 60%; left: 85%; animation-duration: 8s; }
+.leaf3 { top: 80%; left: 20%; animation-duration: 10s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.container {
+    width: 420px;
+    margin: auto;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    margin-top: 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    animation: formFloat 3s infinite ease-in-out;
+}
+
+@keyframes formFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+.title {
+    font-size: 32px;
+    color: #7dff91;
+    text-shadow: 0 0 10px #00ff80;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #c8ffd6;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+.input-group {
+    margin-top: 18px;
+    text-align: left;
+}
+
+label {
+    font-weight: 600;
+    color: #baffc7;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    border: none;
+    outline: none;
+}
+
+/* Neon Green Glow Border */
+.neon-border {
+    border: 2px solid #21ff63;
+    box-shadow: 0 0 15px #21ff63, 0 0 30px #21ff63 inset;
+}
+
+/* Neon Button */
+.btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #16d844;
+    color: black;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0df13a;
+    box-shadow: 0 0 20px #00ff55;
+}
+
+.success-message {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #00ff70;
+    text-shadow: 0 0 10px #14ff7a;
+}
